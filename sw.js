@@ -1,7 +1,7 @@
 /* 考公刷题 Service Worker：缓存单文件 App，断网也能打开 */
 'use strict';
 
-var CACHE = 'gk-d47cb410951e';
+var CACHE = 'gk-26e0d652685e';
 var INDEX = new URL('./index.html', self.location).href;
 var ASSETS = [
   './',

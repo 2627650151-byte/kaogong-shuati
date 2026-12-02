@@ -606,7 +606,7 @@ kbd {
 .install-card b { font-size: 14px; }
 
 </style>
-  <meta name="generator" content="kaogong-shuati build 2026-12-02T13:45:09.693Z">
+  <meta name="generator" content="kaogong-shuati build 2026-12-02T13:45:48.303Z">
 </head>
 <body>
 <div class="app-shell">
@@ -1920,14 +1920,14 @@ window.SEED_NETWORKS = [
     }
 
     var explain = '';
-    var exp = text.match(/(?:^|\n)\s*(?:【|\[)?\s*(?:解析|详解|分析|考点)\s*(?:】|\])?\s*[:：]?\s*([\s\S]*)$/);
+    var exp = text.match(/(?:^|\n)\s*(?:【\s*(?:解析|详解|分析|考点)\s*】\s*[:：]?|(?:解析|详解|分析|考点)\s*[:：])\s*([\s\S]*)$/);
     if (exp) {
       explain = exp[1].trim();
       text = text.slice(0, exp.index).trim();
     }
 
     var answer = null;
-    var ans = text.match(/(?:参考答案|正确答案|答案)\s*(?:】|\])?\s*[:：]?\s*([A-D])(?![A-Za-z])/);
+    var ans = text.match(/(?:【\s*(?:参考答案|正确答案|答案)\s*】|(?:参考答案|正确答案|答案)\s*[:：]|(?:^|\n)\s*(?:参考答案|正确答案|答案)\s+)([A-D])(?![A-Za-z])/);
     if (ans) {
       answer = 'ABCD'.indexOf(ans[1]) + 1;
       var ansStart = ans.index;
@@ -2856,7 +2856,8 @@ window.SEED_NETWORKS = [
         stem: q.stem,
         options: q.options,
         answer: q.answer,
-        explain: q.explain
+        explain: q.explain,
+        source: q.source || ''
       };
     });
     download('考公题库-' + C.dateStr() + '.json', JSON.stringify(list, null, 2));
@@ -2933,6 +2934,7 @@ window.SEED_NETWORKS = [
         options: options.map(function (x) { return x.trim(); }),
         answer: Number(item.answer),
         explain: typeof item.explain === 'string' ? item.explain.trim() : '',
+        source: typeof item.source === 'string' ? item.source.trim() : '',
         createdAt: Date.now()
       });
       added++;
